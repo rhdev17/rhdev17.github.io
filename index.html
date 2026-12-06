@@ -1,0 +1,181 @@
+<!doctype html>
+<html lang="fa" dir="rtl">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>Rasoul Haddadi</title>
+<meta name="description" content="طراحی سایت، بات تلگرام و بات بله — درخواست پروژه‌تان را ثبت کنید." />
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/rastikerdar/vazirmatn@v33.003/Vazirmatn-font-face.css" />
+<style>
+  :root{--bg:#0f1520;--card:#18202d;--fg:#f2f5f9;--muted:#9aa6b6;--border:rgba(255,255,255,.12);--primary:#b8f04a;--primary-fg:#141a24;--accent:#f0b44a;--danger:#f2776b}
+  *{box-sizing:border-box;margin:0}
+  body{font-family:Vazirmatn,system-ui,sans-serif;background:var(--bg);color:var(--fg);min-height:100vh;overflow-x:hidden}
+  .glow{position:fixed;top:-20%;left:-10%;width:60vw;height:60vw;border-radius:50%;background:radial-gradient(circle,rgba(184,240,74,.25),transparent 65%);filter:blur(40px);animation:float 12s ease-in-out infinite;pointer-events:none}
+  main{position:relative;max-width:1000px;margin:auto;min-height:100vh;display:flex;flex-direction:column;justify-content:center;padding:80px 24px}
+  .badge{width:fit-content;border:1px solid var(--border);border-radius:99px;padding:4px 16px;font-size:14px;color:var(--muted);margin-bottom:24px}
+  h1{font-size:clamp(40px,8vw,72px);font-weight:900;line-height:1.25}
+  .grad{background:linear-gradient(90deg,var(--primary),var(--accent));-webkit-background-clip:text;background-clip:text;color:transparent}
+  .lead{margin-top:24px;max-width:560px;font-size:18px;color:var(--muted);line-height:1.9}
+  .btn{border:0;cursor:pointer;font:inherit;border-radius:99px;background:var(--primary);color:var(--primary-fg);padding:14px 32px;font-weight:800;box-shadow:0 10px 40px -10px rgba(184,240,74,.6);transition:transform .2s}
+  .btn:hover{transform:translateY(-2px)} .btn:disabled{opacity:.6}
+  .cta{margin-top:40px;width:fit-content}
+  .grid{margin-top:80px;display:grid;gap:16px;grid-template-columns:repeat(auto-fit,minmax(220px,1fr))}
+  .card{border:1px solid var(--border);background:rgba(24,32,45,.7);backdrop-filter:blur(8px);border-radius:20px;padding:24px}
+  .card p{margin-top:4px;font-size:14px;color:var(--muted)}
+  .backdrop{position:fixed;inset:0;z-index:50;display:none;place-items:center;padding:16px;background:rgba(15,21,32,.7);backdrop-filter:blur(6px)}
+  .backdrop.open{display:grid;animation:fade .2s}
+  .panel{position:relative;width:100%;max-width:480px;max-height:92vh;overflow-y:auto;border:1px solid var(--border);background:var(--card);border-radius:24px;padding:32px;animation:rise .3s}
+  .close{position:absolute;left:16px;top:12px;background:none;border:0;color:var(--muted);font-size:28px;cursor:pointer}
+  h2{font-size:24px;margin-bottom:16px}
+  label{display:block;margin-bottom:14px} label span{display:block;font-size:14px;color:var(--muted);margin-bottom:4px}
+  .field{width:100%;font:inherit;color:var(--fg);border:1px solid rgba(255,255,255,.15);background:var(--bg);border-radius:12px;padding:11px 14px;outline:none}
+  .field:focus{border-color:var(--primary)} textarea.field{resize:none}
+  .err{display:block;margin-top:4px;font-size:12px;color:var(--danger)}
+  .done{text-align:center;padding:40px 0} .done .ok{font-size:48px;color:var(--primary)} .done p{color:var(--muted);margin:8px 0 32px}
+  @keyframes float{50%{transform:translate(5%,8%)}} @keyframes fade{from{opacity:0}} @keyframes rise{from{opacity:0;transform:translateY(20px) scale(.97)}}
+
+
+  /* ===== صفحه‌ی لودینگ ===== */
+  .preloader{position:fixed;inset:0;z-index:100;display:grid;place-items:center;background:var(--bg);transition:opacity .5s,visibility .5s}
+  .preloader.hide{opacity:0;visibility:hidden;pointer-events:none}
+  .loader-ring{width:76px;height:76px;position:relative}
+  .loader-ring::before,.loader-ring::after{content:"";position:absolute;inset:0;border-radius:50%;border:3px solid transparent}
+  .loader-ring::before{border-top-color:var(--primary);border-left-color:var(--primary);animation:spin 1s linear infinite}
+  .loader-ring::after{inset:10px;border-bottom-color:var(--accent);border-right-color:var(--accent);animation:spin 1.6s linear infinite reverse}
+  .loader-core{position:absolute;inset:26px;border-radius:50%;background:var(--primary);box-shadow:0 0 24px 4px rgba(184,240,74,.5);animation:pulse 1.2s ease-in-out infinite}
+  .loader-text{margin-top:28px;font-size:15px;font-weight:700;color:var(--muted);letter-spacing:.5px}
+  .loader-text i{font-style:normal;animation:dots 1.2s steps(4,end) infinite;display:inline-block;width:1.2em;text-align:right}
+  .loader-text i::before{content:"" ;letter-spacing:2px}
+  .loader-wrap{display:flex;flex-direction:column;align-items:center}
+  @keyframes spin{to{transform:rotate(360deg)}}
+  @keyframes pulse{0%,100%{transform:scale(.75);opacity:.7}50%{transform:scale(1);opacity:1}}
+  @keyframes dots{0%{content:""}25%{content:"."}50%{content:".."}75%{content:"..."}}
+
+  /* ===== دکمه‌ی در حال ارسال ===== */
+  .btn .spin{display:none;width:18px;height:18px;border:2.5px solid rgba(20,26,36,.3);border-top-color:var(--primary-fg);border-radius:50%;animation:spin .7s linear infinite;vertical-align:-4px;margin-left:10px}
+  .btn.sending .spin{display:inline-block}
+
+
+
+
+</style>
+</head>
+<body>
+  
+<!-- لودینگ صفحه -->
+<div class="preloader" id="preloader">
+  <div class="loader-wrap">
+    <div class="loader-ring"><div class="loader-core"></div></div>
+  </div>
+</div>
+
+<div class="glow"></div>
+<main>
+  <span class="badge">آماده‌ی پذیرش پروژه‌ی جدید</span>
+  <h1>ایده‌ات رو بگو،<br><span class="grad">من می‌سازمش.</span></h1>
+  <p class="lead">برنامه نویسی و طراحی سایت ، بات تلگرامی و بله انجام میدم. چند خط درباره‌ی پروژه‌ات بنویس تا باهات تماس بگیرم.</p>
+  <button class="btn cta" id="openBtn">شروع پروژه ←</button>
+  <div class="grid">
+    <div class="card"><b>طراحی و برنامه‌نویسی وب</b><p>سایت امن، زیبا و قابل توسعه</p></div>
+    <div class="card"><b>بات تلگرام</b><p>فروش، پشتیبانی و اتوماسیون</p></div>
+    <div class="card"><b>بات بله</b><p>خدمات داخلی بدون محدودیت</p></div>
+  </div>
+</main>
+
+<div class="backdrop" id="modal">
+  <div class="panel" role="dialog" aria-modal="true">
+    <button class="close" id="closeBtn" aria-label="بستن">×</button>
+    <form id="form" novalidate>
+      <h2>شروع پروژه</h2>
+      <label><span>نام و نام خانوادگی</span><input class="field" name="full_name" maxlength="100"><em class="err" data-for="full_name"></em></label>
+      <label><span>شماره موبایل</span><input class="field" name="phone" inputmode="tel" dir="ltr" ><em class="err" data-for="phone"></em></label>
+      <label><span>سرویس موردنظر</span>
+        <select class="field" name="service">
+          <option value="" selected disabled>انتخاب کنید</option>
+          <option>طراحی و برنامه‌نویسی وب</option><option>بات تلگرام</option><option>بات بله</option>
+        </select><em class="err" data-for="service"></em></label>
+      <label><span>بودجه (تومان)</span><input class="field" name="budget" inputmode="numeric" placeholder=""><em class="err" data-for="budget"></em></label>
+      <label><span>پیام</span><textarea class="field" name="message" rows="4" maxlength="2000"></textarea><em class="err" data-for="message"></em></label>
+      <em class="err" id="failMsg"></em>
+      <button class="btn" style="width:100%;margin-top:8px" type="submit" id="submitBtn">ارسال درخواست</button>
+    </form>
+    <div class="done" id="done" hidden><div class="ok">✓</div><h2>درخواستت ثبت شد</h2><p>به‌زودی باهات تماس می‌گیرم.</p><button class="btn" id="doneBtn">بستن</button></div>
+  </div>
+</div>
+
+<script>
+  
+
+  // ===== لودینگ صفحه =====
+  const preloader = document.getElementById("preloader");
+  const hidePreloader = () => { preloader.classList.add("hide"); setTimeout(() => preloader.remove(), 600); };
+  window.addEventListener("load", () => setTimeout(hidePreloader, 400));
+  setTimeout(hidePreloader, 3000); // اگر منابع کند بود، حتماً بسته شود
+
+
+  
+   const WORKER_URL = "https://request-project.alicemorgan10.workers.dev";
+ 
+  
+   const modal = document.getElementById("modal"), form = document.getElementById("form"), done = document.getElementById("done");
+  const open = () => { form.hidden = false; done.hidden = true; form.reset(); modal.classList.add("open"); };
+  const close = () => modal.classList.remove("open");
+  document.getElementById("openBtn").onclick = open;
+  document.getElementById("closeBtn").onclick = close;
+  document.getElementById("doneBtn").onclick = close;
+  modal.onclick = e => { if (e.target === modal) close(); };
+  document.onkeydown = e => { if (e.key === "Escape") close(); };
+  const en = s => s.replace(/[۰-۹]/g, c => "۰۱۲۳۴۵۶۷۸۹".indexOf(c)).replace(/[٠-٩]/g, c => "٠١٢٣٤٥٦٧٨٩".indexOf(c));
+
+  const budgetInput = form.querySelector('input[name="budget"]');
+
+budgetInput.addEventListener("input", (e) => {
+  // ۱. تبدیل اعداد فارسی/عربی به انگلیسی و حذف هر کاراکتر غیرعددی
+  let raw = en(e.target.value).replace(/\D/g, "");
+
+  // ۲. اگر خالی بود، همان‌جا رها کن
+  if (raw === "") {
+    e.target.value = "";
+    return;
+  }
+
+  // ۳. قالب‌بندی با کاما (جداکننده هزارگان)
+  e.target.value = Number(raw).toLocaleString("en-US");
+});
+
+
+  form.onsubmit = async e => {
+    e.preventDefault();
+    document.querySelectorAll(".err").forEach(el => el.textContent = "");
+    const f = new FormData(form);
+    const d = {
+      full_name: String(f.get("full_name") || "").trim(),
+      phone: en(String(f.get("phone") || "").trim()),
+      service: f.get("service") || "",
+      budget: en(String(f.get("budget") || "")).replace(/\D/g, ""),
+      message: String(f.get("message") || "").trim(),
+    };
+    const errs = {};
+    if (d.full_name.length < 2) errs.full_name = "نام را کامل وارد کنید";
+    if (!/^(\+98|0)?9\d{9}$/.test(d.phone)) errs.phone = "شماره موبایل معتبر نیست";
+    if (!d.service) errs.service = "یک سرویس انتخاب کنید";
+    if (!d.budget) errs.budget = "بودجه را وارد کنید";
+    else if (Number(d.budget) < 1000000) errs.budget = "بودجه کم است (حداقل ۱ میلیون تومان)";
+    if (d.message.length < 5) errs.message = "پیام خیلی کوتاه است";
+    if (Object.keys(errs).length) { for (const k in errs) document.querySelector(`[data-for=${k}]`).textContent = errs[k]; return; }
+    d.budget =  Number(d.budget);
+    const btn = document.getElementById("submitBtn");
+    btn.disabled = true; btn.textContent = "در حال ارسال…";
+    try {
+      const r = await fetch(WORKER_URL, { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify(d) });
+      if (!r.ok) throw 0;
+      form.hidden = true; done.hidden = false;
+    } catch { document.getElementById("failMsg").textContent = "مشکلی پیش آمد، دوباره تلاش کنید."; }
+    btn.disabled = false; btn.textContent = "ارسال درخواست";
+  };
+
+
+  
+</script>
+</body>
+</html>
